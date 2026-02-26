@@ -1,297 +1,302 @@
 /* Leaflet CSS */
 
-@import 'leaflet/dist/leaflet.css';
+@import "leaflet/dist/leaflet.css";
 
 :root {
-    --bg-dark: #f0f2f5;
-    --bg-panel: #ffffff;
-    --text-primary: #1e293b;
-    --text-secondary: #64748b;
-    --accent-color: #2563eb; // Blue header icon
-    --border-color: #e2e8f0;
+  --bg-dark: #f0f2f5;
+  --bg-panel: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+  --accent-color: #2563eb; // Blue header icon
+  --border-color: #e2e8f0;
 
-    --risk-high: #dc2626; // Red badges/dots
-    --risk-high-bg: #fee2e2;
-    --risk-medium: #ea580c; // Orange badges/dots
-    --risk-medium-bg: #ffedd5;
-    --risk-low: #0891b2; // Blue/Teal badges
-    --risk-low-bg: #cffafe;
+  --risk-high: #dc2626; // Red badges/dots
+  --risk-high-bg: #fee2e2;
+  --risk-medium: #ea580c; // Orange badges/dots
+  --risk-medium-bg: #ffedd5;
+  --risk-low: #0891b2; // Blue/Teal badges
+  --risk-low-bg: #cffafe;
 
-    --status-active: #f59e0b; // Amber active investigation badge
-    --status-active-bg: #fef3c7;
+  --status-active: #f59e0b; // Amber active investigation badge
+  --status-active-bg: #fef3c7;
 
-    --panel-radius: 12px;
-    --card-radius: 8px;
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --panel-radius: 12px;
+  --card-radius: 8px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html,
 body {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-    background: var(--bg-dark);
-    font-family: 'Inter', sans-serif;
-    color: var(--text-primary);
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-dark);
+  font-family: "Inter", sans-serif;
+  color: var(--text-primary);
 }
 
 /* Base button styles to be reused */
 .btn {
-    padding: 8px 16px;
-    border: none;
-    border-radius: var(--card-radius);
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 0.875rem;
-    font-family: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: var(--card-radius);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .btn:hover {
-    opacity: 0.9;
-    transform: translateY(-1px);
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 .btn:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    transform: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Generic Badge Styles */
 .badge {
-    padding: 4px 8px;
-    border-radius: 16px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 16px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  min-width: 84px;
+  justify-content: center;
 }
 
 .badge.red {
-    background-color: var(--risk-high);
-    color: white;
+  background-color: var(--risk-high);
+  color: white;
 }
 
 .badge.orange {
-    background-color: var(--risk-medium);
-    color: white;
+  background-color: var(--risk-medium);
+  color: white;
 }
 
 .badge.blue {
-    background-color: var(--risk-low-bg);
-    color: var(--risk-low);
-    border: 1px solid var(--risk-low);
+  background-color: var(--risk-low-bg);
+  color: var(--risk-low);
+  border: 1px solid var(--risk-low);
 }
 
 .badge.amber {
-    background-color: var(--status-active);
-    color: white;
+  background-color: var(--status-active);
+  color: white;
 }
 
 /* Status Outline Badges */
 .status-outline {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    background-color: white;
-    width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  background-color: white;
+  width: fit-content;
 }
 
 .status-outline.red {
-    border: 1px solid var(--risk-high);
-    color: var(--risk-high);
+  border: 1px solid var(--risk-high);
+  color: var(--risk-high);
 }
 
 .status-outline.orange {
-    border: 1px solid var(--risk-medium);
-    color: var(--risk-medium);
+  border: 1px solid var(--risk-medium);
+  color: var(--risk-medium);
 }
 
 .status-outline.teal {
-    border: 1px solid var(--risk-low);
-    color: var(--risk-low);
+  border: 1px solid var(--risk-low);
+  color: var(--risk-low);
 }
 
 .status-outline.gray {
-    border: 1px solid var(--text-secondary);
-    color: var(--text-secondary);
+  border: 1px solid var(--text-secondary);
+  color: var(--text-secondary);
 }
 
 .status-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
 }
 
 .dot-red {
-    background-color: var(--risk-high);
+  background-color: var(--risk-high);
 }
 
 .dot-orange {
-    background-color: var(--risk-medium);
+  background-color: var(--risk-medium);
 }
 
 .dot-teal {
-    background-color: var(--risk-low);
+  background-color: var(--risk-low);
 }
 
 .status-outline.blue {
-    border: 1px solid var(--accent-color);
-    color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
 }
 
 .dot-blue {
-    background-color: var(--accent-color);
+  background-color: var(--accent-color);
 }
 
 /* Modal Overlay (Global Fallback) */
 .modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    background: rgba(15, 23, 42, 0.7);
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    animation: fadeIn 0.2s ease-out;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(15, 23, 42, 0.7);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease-out;
 }
 
 /* Delete Confirmation Modal Styles (Global Fallback) */
 .delete-confirm-dialog {
-    background: white;
-    width: 100%;
-    max-width: 450px;
-    border-radius: 12px;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-    overflow: hidden;
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 12px;
+  box-shadow:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
 
-    .dialog-header {
-        display: flex;
-        align-items: center;
-        padding: 24px 24px 16px;
-        gap: 16px;
+  .dialog-header {
+    display: flex;
+    align-items: center;
+    padding: 24px 24px 16px;
+    gap: 16px;
 
-        .warning-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            background: #fee2e2;
-            color: #ef4444;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        h3 {
-            margin: 0;
-            font-size: 1.25rem;
-            color: #0f172a;
-            flex-grow: 1;
-        }
-
-        .close-btn {
-            background: transparent;
-            border: none;
-            color: #64748b;
-            cursor: pointer;
-            padding: 4px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: background 0.2s;
-
-            &:hover {
-                background: #f1f5f9;
-                color: #0f172a;
-            }
-        }
+    .warning-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: #fee2e2;
+      color: #ef4444;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
-    .dialog-body {
-        padding: 0 24px 24px;
-
-        p {
-            margin: 0;
-            color: #475569;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #0f172a;
+      flex-grow: 1;
     }
 
-    .dialog-footer {
-        padding: 16px 24px;
-        background: #f8fafc;
-        border-top: 1px solid #e2e8f0;
-        display: flex;
-        justify-content: flex-end;
-        gap: 12px;
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: background 0.2s;
 
-        .btn {
-            padding: 8px 16px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .btn-secondary {
-            background: white;
-            border: 1px solid #cbd5e1;
-            color: #475569;
-
-            &:hover {
-                background: #f1f5f9;
-            }
-        }
-
-        .btn-danger {
-            background: #ef4444;
-            border: 1px solid #dc2626;
-            color: white;
-
-            &:hover {
-                background: #dc2626;
-            }
-        }
+      &:hover {
+        background: #f1f5f9;
+        color: #0f172a;
+      }
     }
+  }
+
+  .dialog-body {
+    padding: 0 24px 24px;
+
+    p {
+      margin: 0;
+      color: #475569;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+  }
+
+  .dialog-footer {
+    padding: 16px 24px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+
+    .btn {
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+
+      &:hover {
+        background: #f1f5f9;
+      }
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      border: 1px solid #dc2626;
+      color: white;
+
+      &:hover {
+        background: #dc2626;
+      }
+    }
+  }
 }
 
 @keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: scale(0.95);
-    }
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
 
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }

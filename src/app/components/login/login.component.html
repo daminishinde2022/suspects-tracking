@@ -1,31 +1,48 @@
 <div class="login-container">
-    <div class="login-box">
-        <div class="logo">🚔</div>
-        <h1>Suspect Tracker</h1>
-        <p>Sign in to access the system</p>
+  <div class="login-box">
+    <div class="logo">🚔</div>
+    <h1>Suspect Tracker</h1>
+    <p>Sign in to access the system</p>
 
-        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text" id="username" name="username" [(ngModel)]="username" required autocomplete="off"
-                    placeholder="admin or viewer">
-            </div>
+    <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          [(ngModel)]="username"
+          required
+          autocomplete="off"
+          placeholder="Enter Username"
+        />
+      </div>
 
-            <!-- Password field visually there but not used in logic for mockup -->
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" ngModel required placeholder="Same as username">
-            </div>
+      <!-- Password field visually there but not used in logic for mockup -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          required
+          placeholder="Enter Password"
+        />
+      </div>
 
-            <div class="error-msg" *ngIf="error">{{ error }}</div>
+      <div class="error-msg" *ngIf="error">{{ error }}</div>
 
-            <button type="submit" class="btn-login" [disabled]="!loginForm.valid">
-                Connect to Terminal
-            </button>
-        </form>
+      <button type="submit" class="btn-login" [disabled]="!loginForm.valid">
+        Connect to Terminal
+      </button>
+    </form>
 
-        <div class="hint">
-            <small><strong>Hint:</strong> Use <code>admin</code> or <code>viewer</code> for both fields.</small>
-        </div>
+    <div class="hint">
+      <small
+        ><strong>Hint:</strong> Use <code>admin</code> or
+        <code>viewer</code> for both fields.</small
+      >
     </div>
+  </div>
 </div>
