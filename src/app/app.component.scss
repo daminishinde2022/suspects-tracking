@@ -1,0 +1,22 @@
+.app-shell {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 360px;
+    min-width: 320px;
+    max-width: 400px;
+    height: 100%;
+    overflow: hidden;
+    z-index: 10;
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.map-area {
+    flex: 1;
+    height: 100%;
+    position: relative;
+}

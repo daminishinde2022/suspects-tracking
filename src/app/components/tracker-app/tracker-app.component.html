@@ -1,0 +1,39 @@
+<div class="investigation-app">
+    <!-- Top Navbar Header -->
+    <header class="top-nav">
+        <div class="nav-left">
+            <div class="shield-icon">
+                <svg viewBox="0 0 24 24" fill="none" class="shield-svg">
+                    <path d="M12 2L3 6v6.5c0 5.5 3.5 10.5 9 12 5.5-1.5 9-6.5 9-12V6l-9-4z" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <div class="title-group">
+                <h1>Downtown Murder Investigation</h1>
+                <span class="case-id">Case ID: CASE-2026-001</span>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="meta-item">
+                <span>📅 Feb 22, 2026</span>
+            </div>
+            <div class="meta-item">
+                <span>📍 Mumbai, Maharashtra</span>
+            </div>
+            <span class="badge amber">ACTIVE INVESTIGATION</span>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="workspace-grid">
+        <!-- Sidebar Panel -->
+        <aside class="sidebar-panel" *ngIf="isDashboardRoute">
+            <app-sidebar></app-sidebar>
+        </aside>
+
+        <!-- Main Content Area (Scrollable Dashboard/Details) -->
+        <main class="content-area">
+            <router-outlet></router-outlet>
+        </main>
+    </div>
+</div>

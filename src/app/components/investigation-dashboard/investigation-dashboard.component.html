@@ -1,0 +1,389 @@
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <h2>Investigation Dashboard</h2>
+        <p>Overview of all suspects and collected evidence. Click on any suspect in the left panel to view detailed
+            information.</p>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <!-- Live Map -->
+        <div class="dashboard-panel map-panel">
+            <div class="panel-header">
+                <div class="header-content">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Live Map
+                    </h3>
+                </div>
+                <div class="header-action">
+                    <button class="btn" (click)="openFullMap()" style="background: var(--accent-color); color: white;">
+                        <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+                            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Open Map
+                    </button>
+                </div>
+            </div>
+            <div class="panel-content map-wrapper-content"
+                style="padding: 0; position: relative; height: 100%; min-height: 380px;">
+                <app-map [isFullScreen]="false"
+                    style="display: block; width: 100%; height: 100%; position: absolute; top: 0; left: 0;"></app-map>
+            </div>
+        </div>
+
+        <!-- Timeline Tracking -->
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div class="header-content">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round"></circle>
+                            <polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></polyline>
+                        </svg>
+                        Timeline Tracking
+                    </h3>
+                    <p>Time-ordered suspect movements</p>
+                </div>
+                <!-- No badge on timeline in Figma -->
+            </div>
+            <div class="panel-content timeline-content">
+                <div class="timeline-event" *ngFor="let log of allTimelineEvents">
+                    <div class="timeline-node" [class.critical-node]="log.priority === 'CRITICAL'"></div>
+                    <div class="timeline-body">
+                        <div class="time-row">
+                            <span class="time">{{ log.timestamp | date:'hh:mm a' }}</span>
+                            <span class="critical-badge" *ngIf="log.priority === 'CRITICAL'">CRITICAL</span>
+                        </div>
+                        <div class="perpetrator">
+                            <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            {{ log.officer === 'System' ? 'Unknown' : log.officer }}
+                        </div>
+                        <div class="action">{{ log.message.split('.')[0] }}</div>
+                        <div class="location-hint" *ngIf="log.location">{{ log.location }}</div>
+                        <div class="location-hint" *ngIf="!log.location && log.message.includes('near')">
+                            {{ log.message | slice:log.message.indexOf('near') }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Investigation Notes -->
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div class="header-content">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <polyline points="10 9 9 9 8 9" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></polyline>
+                        </svg>
+                        Investigation Notes
+                    </h3>
+                    <p>Officer observations and findings</p>
+                </div>
+                <div class="header-action">
+                    <span class="count-badge">5</span>
+                    <button *ngIf="isAdmin" class="icon-btn-add" (click)="openCrud('add', 'Investigation Notes')"
+                        title="Add Note">+</button>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="info-card note-card" *ngFor="let note of allNotes">
+                    <div class="note-header">
+                        <span class="note-type">{{ note.type }}</span>
+                        <span class="priority-text"
+                            [class.red]="note.priority === 'HIGH' || note.priority === 'CRITICAL'">
+                            ⓘ {{ note.priority }}
+                        </span>
+                        <div class="item-actions ml-auto" *ngIf="isAdmin">
+                            <button class="icon-btn-edit" (click)="openCrud('edit', 'Investigation Notes', note)"
+                                title="Edit">✏️</button>
+                            <button class="icon-btn-delete"
+                                (click)="deleteItem('Investigation Notes', note.id||'', $event)"
+                                title="Delete">🗑️</button>
+                        </div>
+                    </div>
+                    <p class="content-text">{{ note.content }}</p>
+                    <div class="author-meta">
+                        <span class="author">{{ note.author }}</span>
+                        <span class="time">{{ note.timestamp | date:'MMM d, h:mm a' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Communications -->
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div class="header-content">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <path
+                                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                        </svg>
+                        Communications
+                    </h3>
+                    <p>Suspect interactions with victim</p>
+                </div>
+                <div class="header-action">
+                    <span class="count-badge">5</span>
+                    <button *ngIf="isAdmin" class="icon-btn-add" (click)="openCrud('add', 'Communications')"
+                        title="Add Communication">+</button>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="info-card comm-card" *ngFor="let comm of allComms">
+                    <div class="card-meta">
+                        <div class="comm-title">
+                            <svg viewBox="0 0 24 24" fill="none" width="16" height="16"
+                                *ngIf="comm.type === 'Phone Call'">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <svg viewBox="0 0 24 24" fill="none" width="16" height="16"
+                                *ngIf="comm.type === 'In Person'">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M23 21v-2a4 4 0 00-3-3.87" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M16 3.13a4 4 0 010 7.75" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <div class="title-stack">
+                                <strong>{{ comm.type }}</strong>
+                                <small *ngIf="comm.durationMinutes">{{ comm.durationMinutes }} minutes</small>
+                            </div>
+                        </div>
+                        <span class="priority-badge">{{ comm.priority }}</span>
+                        <div class="item-actions ml-auto" *ngIf="isAdmin">
+                            <button class="icon-btn-edit" (click)="openCrud('edit', 'Communications', comm)"
+                                title="Edit">✏️</button>
+                            <button class="icon-btn-delete" (click)="deleteItem('Communications', comm.id||'', $event)"
+                                title="Delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <div class="parties">
+                        <span class="party-chip" *ngFor="let p of comm.parties">{{ p }}</span>
+                    </div>
+
+                    <p class="content-text">{{ comm.summary }}</p>
+                    <div class="author-meta">
+                        <span class="time">{{ comm.timestamp | date:'MMM d, hh:mm a' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence Collected -->
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div class="header-content">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            </path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                        </svg>
+                        Evidence Collected
+                    </h3>
+                    <p>Physical and digital evidence</p>
+                </div>
+                <div class="header-action">
+                    <span class="count-badge">6</span>
+                    <button *ngIf="isAdmin" class="icon-btn-add" (click)="openCrud('add', 'Evidence Collected')"
+                        title="Add Evidence">+</button>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="info-card evidence-card" *ngFor="let ev of allEvidence">
+                    <div class="card-meta">
+                        <div class="ev-title">
+                            <div class="ev-icon">
+                                <svg viewBox="0 0 24 24" fill="none" width="16" height="16">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                            <div class="title-stack">
+                                <strong>{{ ev.title }}</strong>
+                                <small>ID: {{ ev.id }}</small>
+                            </div>
+                        </div>
+                        <span class="priority-text red">① {{ ev.priority }}</span>
+                        <div class="item-actions ml-auto" *ngIf="isAdmin">
+                            <button class="icon-btn-edit" (click)="openCrud('edit', 'Evidence Collected', ev)"
+                                title="Edit">✏️</button>
+                            <button class="icon-btn-delete"
+                                (click)="deleteItem('Evidence Collected', ev.id||'', $event)"
+                                title="Delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <span class="status-outline" [class.teal]="ev.status === 'PROCESSED'"
+                        [class.blue]="ev.status === 'REVIEWED'" [class.orange]="ev.status === 'ANALYZING'">{{ ev.status
+                        }}</span>
+
+                    <p class="content-text">{{ ev.description }}</p>
+
+                    <div class="ev-details">
+                        <div class="detail-row"><span>Location:</span> <span>{{ ev.location }}</span></div>
+                        <div class="detail-row"><span>Collected by:</span> <span>{{ ev.collectedBy }}</span></div>
+                        <div class="detail-row"><span>Time:</span> <span>{{ ev.timestamp | date:'MMM d, hh:mm a'
+                                }}</span></div>
+                    </div>
+
+                    <div class="linked-chip" *ngIf="ev.linkedSuspects?.length">
+                        <svg viewBox="0 0 24 24" fill="none" width="14" height="14">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                            <circle cx="12" cy="7" r="4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        Linked: {{ ev.linkedSuspects.join(', ') }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Activity Logs -->
+        <div class="dashboard-panel">
+            <div class="panel-header">
+                <div class="header-content">
+                    <h3>
+                        <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                            <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <line x1="16" y1="17" x2="8" y2="17" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></line>
+                            <polyline points="10 9 9 9 8 9" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round"></polyline>
+                        </svg>
+                        Activity Logs
+                    </h3>
+                    <p>Complete investigation timeline</p>
+                </div>
+                <div class="header-action">
+                    <span class="count-badge">14</span>
+                    <button *ngIf="isAdmin" class="icon-btn-add" (click)="openCrud('add', 'Activity Logs')"
+                        title="Add Log">+</button>
+                </div>
+            </div>
+            <div class="panel-content">
+                <div class="info-card log-card" *ngFor="let log of allLogs">
+                    <div class="log-meta">
+                        <span class="type-badge" [class.orange]="log.type === 'SURVEILLANCE'"
+                            [class.red]="log.type === 'WARRANT'" [class.blue]="log.type === 'INTERVIEW'">{{ log.type
+                            }}</span>
+                        <span class="time">{{ log.timestamp | date:'MMM d, hh:mm a' }}</span>
+                        <div class="item-actions ml-2" *ngIf="isAdmin">
+                            <button class="icon-btn-edit" (click)="openCrud('edit', 'Activity Logs', log)"
+                                title="Edit">✏️</button>
+                            <button class="icon-btn-delete" (click)="deleteItem('Activity Logs', log.id||'', $event)"
+                                title="Delete">🗑️</button>
+                        </div>
+                    </div>
+
+                    <strong>{{ log.message.split('.')[0] }}</strong>
+                    <p class="content-text">{{ log.message }}</p>
+
+                    <div class="author-meta">
+                        <span class="author">Officer: {{ log.officer }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Full Map Modal -->
+<div class="full-map-modal" *ngIf="showFullMap">
+    <div class="full-map-header">
+        <div class="fm-title">
+            <h2>Live Map View</h2>
+            <p>Interactive suspect tracking and movement analysis</p>
+        </div>
+        <button class="icon-btn" (click)="closeFullMap()">
+            <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+        </button>
+    </div>
+    <div class="full-map-body">
+        <app-map [isFullScreen]="true" *ngIf="showFullMap"></app-map>
+    </div>
+</div>
+
+<!-- CRUD Modal -->
+<app-crud-modal *ngIf="isCrudOpen" [mode]="crudMode" [entityType]="crudEntityType" [initialData]="crudInitialData"
+    (save)="saveCrud($event)" (close)="isCrudOpen = false">
+</app-crud-modal>
+
+<!-- Custom Delete Confirmation Modal -->
+<div class="modal-overlay delete-overlay" *ngIf="isDeleteConfirmOpen">
+    <div class="delete-confirm-dialog">
+        <div class="dialog-header">
+            <div class="warning-icon">
+                <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+                    <path
+                        d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3>Delete {{ itemToDelete?.entityType }}?</h3>
+            <button class="close-btn" (click)="closeDeleteConfirm()">
+                <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+                    <path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+        <div class="dialog-body">
+            <p>Are you sure you want to delete this event? This action cannot be undone.</p>
+        </div>
+        <div class="dialog-footer">
+            <button class="btn btn-secondary" (click)="closeDeleteConfirm()">Cancel</button>
+            <button class="btn btn-danger" (click)="confirmDelete()">Delete</button>
+        </div>
+    </div>
+</div>

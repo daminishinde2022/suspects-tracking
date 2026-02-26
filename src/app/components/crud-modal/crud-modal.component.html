@@ -1,0 +1,155 @@
+<div class="full-map-modal" *ngIf="isOpen">
+    <div class="crud-modal-wrapper">
+        <div class="full-map-header crud-header">
+            <div class="fm-title">
+                <h2>{{ mode === 'add' ? 'Add' : 'Edit' }} {{ entityType }}</h2>
+                <p>Please enter the required details.</p>
+            </div>
+            <button class="icon-btn" (click)="onClose()" title="Close">
+                <svg viewBox="0 0 24 24" fill="none" width="24" height="24">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="crud-body">
+            <form (ngSubmit)="onSave()" #crudForm="ngForm">
+                <!-- Common fields if any -->
+                <div class="form-group" *ngIf="entityType !== 'Communications' && entityType !== 'Evidence Collected'">
+                    <label>Type</label>
+                    <select name="type" [(ngModel)]="formData.type" required class="form-control">
+                        <option *ngIf="entityType === 'Investigation Notes'" value="BACKGROUND">BACKGROUND</option>
+                        <option *ngIf="entityType === 'Investigation Notes'" value="SURVEILLANCE">SURVEILLANCE</option>
+                        <option *ngIf="entityType === 'Investigation Notes'" value="INTERVIEW">INTERVIEW</option>
+                        <option *ngIf="entityType === 'Investigation Notes'" value="EVIDENCE">EVIDENCE</option>
+                        <option *ngIf="entityType === 'Investigation Notes'" value="OBSERVATION">OBSERVATION</option>
+
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="SURVEILLANCE">SURVEILLANCE</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="WARRANT">WARRANT</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="INVESTIGATION">INVESTIGATION</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="EVIDENCE">EVIDENCE</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="INTERVIEW">INTERVIEW</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="FORENSICS">FORENSICS</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="RESPONSE">RESPONSE</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="DISPATCH">DISPATCH</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="BACKGROUND">BACKGROUND</option>
+                        <option *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'"
+                            value="OBSERVATION">OBSERVATION</option>
+                    </select>
+                </div>
+
+                <!-- Note specific -->
+                <div class="form-group" *ngIf="entityType === 'Investigation Notes'">
+                    <label>Content</label>
+                    <textarea name="content" [(ngModel)]="formData.content" required class="form-control"
+                        rows="3"></textarea>
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Investigation Notes'">
+                    <label>Author</label>
+                    <input type="text" name="author" [(ngModel)]="formData.author" required class="form-control" />
+                </div>
+
+                <!-- Activity Log / Timeline specific -->
+                <div class="form-group" *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'">
+                    <label>Message</label>
+                    <textarea name="message" [(ngModel)]="formData.message" required class="form-control"
+                        rows="3"></textarea>
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'">
+                    <label>Officer</label>
+                    <input type="text" name="officer" [(ngModel)]="formData.officer" required class="form-control" />
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Timeline Tracking' || entityType === 'Activity Logs'">
+                    <label>Location</label>
+                    <input type="text" name="location" [(ngModel)]="formData.location" class="form-control" />
+                </div>
+
+                <!-- Communications specific -->
+                <div class="form-group" *ngIf="entityType === 'Communications'">
+                    <label>Type (e.g. Phone Call, Email)</label>
+                    <input type="text" name="commType" [(ngModel)]="formData.type" required class="form-control" />
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Communications'">
+                    <label>Summary</label>
+                    <textarea name="summary" [(ngModel)]="formData.summary" required class="form-control"
+                        rows="3"></textarea>
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Communications'">
+                    <label>Duration (Minutes)</label>
+                    <input type="number" name="duration" [(ngModel)]="formData.durationMinutes" class="form-control" />
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Communications'">
+                    <label>Parties (Comma separated)</label>
+                    <input type="text" name="partiesStr" [(ngModel)]="formData.partiesStr" class="form-control"
+                        placeholder="e.g. Victim, Anjali Desai" />
+                </div>
+
+                <!-- Evidence specific -->
+                <div class="form-group" *ngIf="entityType === 'Evidence Collected'">
+                    <label>Title</label>
+                    <input type="text" name="title" [(ngModel)]="formData.title" required class="form-control" />
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Evidence Collected'">
+                    <label>Description</label>
+                    <textarea name="description" [(ngModel)]="formData.description" required class="form-control"
+                        rows="3"></textarea>
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Evidence Collected'">
+                    <label>Location</label>
+                    <input type="text" name="location" [(ngModel)]="formData.location" required class="form-control" />
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Evidence Collected'">
+                    <label>Collected By</label>
+                    <input type="text" name="collectedBy" [(ngModel)]="formData.collectedBy" required
+                        class="form-control" />
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Evidence Collected'">
+                    <label>Status</label>
+                    <select name="status" [(ngModel)]="formData.status" required class="form-control">
+                        <option value="ANALYZING">ANALYZING</option>
+                        <option value="PROCESSED">PROCESSED</option>
+                        <option value="OBTAINED">OBTAINED</option>
+                        <option value="REVIEWED">REVIEWED</option>
+                        <option value="ANALYZED">ANALYZED</option>
+                        <option value="RECOVERED">RECOVERED</option>
+                        <option value="PROCESSING">PROCESSING</option>
+                        <option value="VERIFIED">VERIFIED</option>
+                        <option value="COLLECTED">COLLECTED</option>
+                    </select>
+                </div>
+                <div class="form-group" *ngIf="entityType === 'Evidence Collected'">
+                    <label>Linked Suspects (Comma separated)</label>
+                    <input type="text" name="linkedSuspectsStr" [(ngModel)]="formData.linkedSuspectsStr"
+                        class="form-control" placeholder="e.g. Vikram Sharma" />
+                </div>
+
+                <!-- Priority -->
+                <div class="form-group">
+                    <label>Priority</label>
+                    <select name="priority" [(ngModel)]="formData.priority" class="form-control">
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                        <option value="CRITICAL">CRITICAL</option>
+                    </select>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="onClose()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="crudForm.invalid">Save {{ entityType
+                        }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
